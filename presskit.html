@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Armadrome press kit</title>
+<meta name="description" content="Facts, screenshots, logos and the trailer for Armadrome, a space RTS with 200,000-ship battles.">
+<meta property="og:title" content="Armadrome press kit">
+<meta property="og:image" content="https://norehabrocket.github.io/Armadrome-Releases/img/og.jpg">
+<meta property="og:url" content="https://norehabrocket.github.io/Armadrome-Releases/presskit.html">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="press">
+<main class="wrap">
+	<p><a href="index.html">← Armadrome</a></p>
+	<img src="img/logo.png" alt="Armadrome" style="width:min(560px,90vw)">
+	<h2 style="margin-top:20px">Press kit</h2>
+	<p>Everything here may be used in coverage, videos and streams without asking. If you need something that isn't here, a different size of a picture, a key, or a build for a stream, get in touch.</p>
+
+	<h3>Facts</h3>
+	<table>
+		<tr><td>Game</td><td>Armadrome</td></tr>
+		<tr><td>Genre</td><td>Real-time space strategy (RTS), low-poly</td></tr>
+		<tr><td>Platform</td><td>Windows 10 and 11 (64-bit). A Steam release is planned.</td></tr>
+		<tr><td>Status</td><td>Pre-Alpha 0.7 (Build 656), free through the Armadrome launcher, which installs the game and keeps it updated</td></tr>
+		<tr><td>Players</td><td>Single-player; multiplayer for up to four (1v1, 2v2, co-op)</td></tr>
+		<tr><td>Engine</td><td>Armadrome's own build of Godot 4.8</td></tr>
+		<tr><td>Download</td><td><a data-link="download" href="#">ArmadromeLauncher.exe</a></td></tr>
+		<tr class="needs-discord"><td>Discord</td><td><a data-link="discord" href="#">Join</a></td></tr>
+		<tr class="needs-youtube"><td>Trailer</td><td><a data-link="youtube" href="#">YouTube</a></td></tr>
+	</table>
+
+	<h3>In one sentence</h3>
+	<p>A space RTS that runs the whole battle on the graphics card, so a single match holds up to 200,000 ships, each flying and choosing its targets on its own.</p>
+
+	<h3>Description</h3>
+	<p>Armadrome is about building an enormous fleet and throwing it at the enemy. Players start from a Command Station, capture sectors (refineries, shipyards, fortresses, repair docks, sensor arrays), build from seven classes of ship and command them in up to six battle groups with standing orders. Every few minutes a doctrine card reshapes the fleet, and the Command Station's main gun fires across the whole battlefield.</p>
+	<p>Three factions share no hulls. The Concord of Free Worlds fly shielded steel warships. The Hive grow living ships that heal and lay spore clouds. The Lumen Ascendancy fly crystal ships that hit hard and break easily. Modes: skirmish against named AI admirals at four difficulty levels, Conquest (a roguelite campaign across a generated star map), the endless Last Stand, a weekly challenge, a guided tutorial, sandbox, spectator mode, a benchmark, and multiplayer.</p>
+
+	<h3>Numbers</h3>
+	<p>Up to 200,000 ships in a battle; the benchmark runs more than 300,000 · 60+ fps (1% lows) with 300,000 ships at 1440p on an RTX 3060 · 3 factions, 7 ship classes, 63 warship designs and 3 Command Stations · 39 doctrine cards · battlefields up to 104 × 68 km with 82 sectors, 5 map types · 16 original orchestral battle scores</p>
+
+	<h3>How it works</h3>
+	<p>The CPU never touches an individual ship. One compute shader, dispatched eleven times a frame, runs the simulation: a 512 × 512 spatial grid, target search, steering, weapons and damage. Ships that are small on screen update in slices on an adaptive 2.5 ms budget, and a culling pass sorts every visible ship into draw lists (full hulls, low-poly hulls, distant darts, single-pixel sprites) drawn indirectly, so off-screen ships cost nothing. Every hull is a low-poly model built in code with no textures; its steel, carapace or glass is worked out in the shader. A change to the engine gives Godot's Trail3D an instance mode, so every ship's engine trail is built on the GPU.</p>
+
+	<h3>Screenshots (1920 × 1080)</h3>
+	<div class="assets">
+		<a href="img/screenshot_2.jpg" download><img src="img/screenshot_2_thumb.jpg" alt="" loading="lazy"><span>Concord squadron and shields</span></a>
+		<a href="img/screenshot_3.jpg" download><img src="img/screenshot_3_thumb.jpg" alt="" loading="lazy"><span>Two fleets meet</span></a>
+		<a href="img/screenshot_1.jpg" download><img src="img/screenshot_1_thumb.jpg" alt="" loading="lazy"><span>In play, with the interface</span></a>
+		<a href="img/screenshot_4.jpg" download><img src="img/screenshot_4_thumb.jpg" alt="" loading="lazy"><span>Lumen battle line</span></a>
+		<a href="img/screenshot_5.jpg" download><img src="img/screenshot_5_thumb.jpg" alt="" loading="lazy"><span>Nebula battle, with the sector map</span></a>
+		<a href="img/screenshot_6.jpg" download><img src="img/screenshot_6_thumb.jpg" alt="" loading="lazy"><span>Lumen Command Station</span></a>
+	</div>
+
+	<h3>Key art and logos</h3>
+	<div class="assets">
+		<a href="press/key_art_1920x1080.jpg" download><img src="press/key_art_1920x1080.jpg" alt="" loading="lazy"><span>Key art with title, 1920 × 1080</span></a>
+		<a href="press/key_art_clean_1920x1080.jpg" download><img src="press/key_art_clean_1920x1080.jpg" alt="" loading="lazy"><span>Key art without title, 1920 × 1080</span></a>
+		<a href="img/hero.jpg" download><img src="img/hero.jpg" alt="" loading="lazy"><span>Wide art, 2400 × 775</span></a>
+		<a href="img/logo.png" download><img src="img/logo.png" alt="" loading="lazy" style="object-fit:contain;background:#223"><span>Title logo, transparent PNG</span></a>
+		<a href="img/icon_256.png" download><img src="img/icon_256.png" alt="" loading="lazy" style="object-fit:contain;background:#223"><span>Icon, 256 × 256</span></a>
+		<a href="media/trailer_web_720p.mp4" download><img src="media/hero_poster.jpg" alt="" loading="lazy"><span>Trailer, 720p MP4 (1080p60 on request)</span></a>
+	</div>
+	<p class="small" style="margin-top:40px">Armadrome · Pre-Alpha 0.7 (Build 656)</p>
+</main>
+<script src="links.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
