@@ -78,6 +78,8 @@ dialog#viewer button { position: absolute; top: 8px; right: 12px; background: rg
 .download { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start; }
 .download ol { padding-left: 22px; color: #c9d0dc; }
 .download li { margin-bottom: 10px; }
+.downloads { margin: 4px 0 0; color: #c9d0dc; font-size: 15px; }
+.downloads strong { color: var(--gold-hi); }
 .req { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 26px 18px; }
 .req p { color: #c9d0dc; }
 
