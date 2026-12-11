@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lane 7</title>
+<link rel="icon" href="img/favicon.png">
+<meta name="description" content="Recovered jump recorder, lane 7.">
+<meta property="og:title" content="Lane 7">
+<meta property="og:description" content="Recovered jump recorder. Signal lost at 00:04:13.">
+<meta property="og:image" content="https://norehabrocket.github.io/Armadrome-Releases/img/contact_unidentified.jpg">
+<style>
+	:root { --ink: #cfd6e2; --dim: #6f7889; --ember: #ff7a2a; --red: #ff4a3a; }
+	* { box-sizing: border-box; }
+	html, body { margin: 0; height: 100%; background: #000; color: var(--ink); overflow: hidden; }
+	body { font: 15px/1.7 Consolas, "Cascadia Mono", "SFMono-Regular", ui-monospace, monospace; }
+	/* The black sun: it rises behind the text when the star goes dark. */
+	#sun { position: fixed; width: 70vmin; height: 70vmin; right: -12vmin; top: 50%; transform: translateY(-50%); border-radius: 50%;
+		background: radial-gradient(circle, #000 0 54%, rgba(255, 196, 120, 0.95) 56.5%, rgba(255, 122, 42, 0.55) 60%, rgba(255, 70, 20, 0.12) 68%, transparent 72%);
+		box-shadow: 0 0 120px 30px rgba(255, 90, 30, 0.18); opacity: 0; transition: opacity 7s ease-in; pointer-events: none; }
+	body.eclipse #sun { opacity: 0.9; animation: breathe 5s ease-in-out infinite; }
+	@keyframes breathe { 50% { transform: translateY(-50%) scale(1.03); filter: brightness(1.25); } }
+	#noise { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0.07; image-rendering: pixelated; pointer-events: none; }
+	.scan { position: fixed; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0 1px, transparent 1px 3px); }
+	.vig { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.85) 100%); }
+	header { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; gap: 20px; padding: 18px 28px 34px; color: var(--dim); font-size: 13px; letter-spacing: 0.08em; z-index: 3;
+		background: linear-gradient(#000 55%, transparent); }
+	header b { color: var(--ink); font-weight: normal; }
+	#rec { color: var(--red); }
+	#rec i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--red); margin-right: 7px; animation: blink 1s steps(1) infinite; }
+	@keyframes blink { 50% { opacity: 0; } }
+	#board { position: fixed; left: 0; right: 0; bottom: 0; padding: 34px 28px 20px; color: var(--dim); font-size: 13px; letter-spacing: 0.08em; z-index: 3;
+		background: linear-gradient(transparent, #000 60%); pointer-events: none; }
+	#board span { color: var(--ink); }
+	#board .bad { color: var(--red); }
+	#log { position: relative; z-index: 2; height: 100%; overflow-y: auto; padding: 84px 28px 90px; scrollbar-width: none; }
+	#log::-webkit-scrollbar { display: none; }
+	.inner { max-width: 760px; }
+	.pre { color: var(--dim); font-style: italic; margin: 0 0 26px; max-width: 680px; }
+	.line { margin: 0 0 16px; }
+	.who { color: var(--dim); font-size: 13px; letter-spacing: 0.06em; }
+	.who .t { color: #8c96a8; margin-right: 10px; }
+	.say { display: block; }
+	.line.them .say { color: var(--ember); font-style: italic; text-shadow: -1px 0 rgba(255, 40, 40, 0.7), 1px 0 rgba(40, 255, 230, 0.4); }
+	.line.lost .say { color: var(--red); letter-spacing: 0.3em; }
+	.cursor { display: inline-block; width: 0.6em; height: 1.05em; background: var(--ink); vertical-align: -0.15em; animation: blink 0.9s steps(1) infinite; }
+	body.jolt { animation: jolt 0.16s steps(2) 1; }
+	@keyframes jolt { 0% { transform: translateX(-7px) skewX(-3deg); filter: hue-rotate(-30deg) contrast(1.6); } 100% { transform: translateX(4px); filter: invert(0.08); } }
+	#flash { position: fixed; inset: 0; z-index: 5; background: #000 center / cover no-repeat; opacity: 0; pointer-events: none; }
+	#flash.on { opacity: 1; animation: tear 0.11s steps(2) infinite; }
+	@keyframes tear { 0% { transform: translateX(-12px); filter: contrast(1.5) hue-rotate(-20deg); } 100% { transform: translateX(9px) skewX(2deg); } }
+	#start { position: fixed; inset: 0; z-index: 6; display: grid; place-items: center; background: #000; text-align: center; }
+	#start button { font: inherit; letter-spacing: 0.25em; color: var(--ink); background: transparent; border: 1px solid rgba(255, 255, 255, 0.25); padding: 16px 34px; cursor: pointer; }
+	#start button:hover { border-color: var(--ember); color: var(--ember); }
+	#start p { color: var(--dim); font-size: 13px; letter-spacing: 0.12em; margin: 18px 0 0; }
+	#mute { font: inherit; font-size: 12px; letter-spacing: 0.1em; color: var(--dim); background: none; border: 0; cursor: pointer; padding: 0; }
+	#home { position: fixed; right: 28px; bottom: 20px; z-index: 4; font-size: 12px; letter-spacing: 0.1em; color: #3c4350; text-decoration: none; opacity: 0; transition: opacity 4s; }
+	#home.on { opacity: 1; }
+	#home:hover { color: var(--dim); }
+	@media (max-width: 700px) { body { font-size: 14px; } header { flex-direction: column; gap: 2px; padding: 14px 18px 30px; } #log { padding: 110px 18px 90px; } #board { padding-left: 18px; } }
+	@media (prefers-reduced-motion: reduce) { body.eclipse #sun, #flash.on, body.jolt, .cursor, #rec i { animation: none; } }
+</style>
+</head>
+<body>
+<div id="sun"></div>
+<canvas id="noise" width="160" height="90"></canvas>
+
+<header>
+	<div>CONCORD FLEET RECORDS &nbsp;·&nbsp; <b>JUMP RECORDER</b> &nbsp;·&nbsp; WARDSTONE &nbsp;·&nbsp; LANE 7</div>
+	<div><span id="rec"><i></i>REC <span id="clock">00:00:00</span></span> &nbsp;·&nbsp; <button id="mute" type="button">SOUND ON</button></div>
+</header>
+
+<main id="log"><div class="inner" id="inner"></div></main>
+
+<div id="board">CONTACTS <span id="count">7</span> &nbsp;·&nbsp; IFF <span id="iff">GREEN</span></div>
+<a id="home" href="index.html">ARMADROME · BUILD 752</a>
+<div id="flash"></div>
+<div class="scan"></div>
+<div class="vig"></div>
+
+<div id="start">
+	<div>
+		<button type="button" id="play">PLAY RECOVERED RECORDING</button>
+		<p>Headphones.</p>
+	</div>
+</div>
+
+<script>
+(() => {
+	// The recording: [log time, who, what it says, effects]. Effects: "jolt" shakes the picture,
+	// "them" is the voice that isn't ours, count/iff change the contact board, "eclipse" raises the
+	// black sun, "end" cuts to the footage and loses the signal.
+	const PRE = "Concord survey frigate Wardstone and escort group 7. Lane 7 has been dead since the Severance. The group was sent through on a test run to see if it would hold. The Wardstone came home eleven days later. Its crew is accounted for. None of them remember the crossing.";
+	const LOG = [
+		[0, "Wardstone, helm", "Lane's open. Gate-dust is thick but it's holding. Seven ships through, all reading green."],
+		[41, "Captain Marrow", "Log it. First crossing on seven in a hundred and sixty years. Somebody back at Kessra is going to cry."],
+		[66, "Wardstone, sensors", "Captain, I've got eight.", { count: "8", jolt: 1 }],
+		[69, "Captain Marrow", "Eight what?"],
+		[70, "Wardstone, sensors", "Ships. We came through with seven. The board says eight. The eighth is in formation with us, holding our speed. It doesn't have a transponder."],
+		[91, "Captain Marrow", "How long has it been there?"],
+		[97, "Wardstone, sensors", "I don't know. I went back through the log. It's in every frame. It's in the frame from before we jumped."],
+		[104, "Wardstone, sensors", "It's rings. Rings inside rings, all turning, different ways. There's no hull in the middle. You can see straight through it."],
+		[118, "Wardstone, sensors", "There are stars in it. They aren't ours. I've run them against every chart we carry and none of them match."],
+		[129, "Wardstone, sensors", "Wait. One of them does."],
+		[134, "Wardstone, sensors", "That's Kessra. That's Kessra's sun, Captain. It's dark.", { jolt: 1 }],
+		[140, "Escort 3", "Its edges are on fire. Like an eclipse. Like it's standing in front of a sun we can't see."],
+		[155, "Wardstone, comms", "The Hive chorus just went quiet. Every band. They've been playing our dead back at us for a hundred and sixty years, and they've stopped. It's like they're listening for something."],
+		[171, "Captain Marrow", "Hail it. All channels."],
+		[182, "Wardstone, comms", "Hailing. Captain, it's answering."],
+		[184, "Wardstone, comms", "It's our hail. It's sending our own hail back to us, slowed right down. And it's in your voice, Captain. It's in your voice, and it's saying the next thing before you do."],
+		[189, "Captain Marrow", "Shields u—", { cut: 1 }],
+		[189, "unknown", "Shields up.", { them: 1, jolt: 1 }],
+		[195, "Escort 5", "Shots inbound! I don't see any guns on it. They're coming out of the dark beside it and curving in, they're—"],
+		[199, "Escort 5", "Half of it walks straight through the shields—", { jolt: 1 }],
+		[202, "Wardstone, sensors", "Escort 5 is gone.", { count: "7" }],
+		[206, "Escort 4", "Every time it hits us, the fire round its edge gets brighter. It's eating."],
+		[209, "Escort 2", "Direct hit! It's coming apart... no. It's folding in. It's falling into itself and taking the light with it. No wreck. No heat. Nothing."],
+		[220, "Escort 2", "There are more of them. They're coming through where it was.", { count: "11" }],
+		[228, "Wardstone, sensors", "Captain, the star.", { eclipse: 1 }],
+		[235, "Wardstone, sensors", "It's going black. I can feel the heat through the hull, but it's black, with a ring of fire round it, and every ship we have is lit up against it."],
+		[242, "Captain Marrow", "All ships, break off. Back to the lane. Helm, plot us home."],
+		[246, "Wardstone, helm", "Captain, our IFF just changed.", { iff: "NO MATCH", jolt: 1 }],
+		[248, "Captain Marrow", "To what?"],
+		[249, "Wardstone, helm", "No match. The whole board says no match. Captain, I can see stars through the deck."],
+		[251, "Wardstone, sensors", "Captain, I've got seven.", { count: "7" }],
+		[253, "", "SIGNAL LOST", { end: 1 }],
+	];
+	const AFTER = [0, "Wardstone, helm", "Lane's open. Seven ships through, all reading green."];
+
+	const $ = (id) => document.getElementById(id);
+	const inner = $("inner"), log = $("log"), body = document.body;
+	const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const GLYPHS = "▓▒░█#%&@$/\\|<>?";
+	const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+	const stamp = (t) => `00:${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+
+	// Static: a tiny canvas of grey noise, redrawn fast and stretched over the screen.
+	const nc = $("noise").getContext("2d"), img = nc.createImageData(160, 90);
+	setInterval(() => {
+		for (let i = 0; i < img.data.length; i += 4) {
+			const v = Math.random() * 255;
+			img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+			img.data[i + 3] = 255;
+		}
+		nc.putImageData(img, 0, 0);
+	}, 60);
+
+	// Sound, made here rather than loaded: two low tones a breath apart that beat against each
+	// other, with filtered hiss under them. It swells when the star goes dark.
+	let audio = null, muted = false;
+	function startSound() {
+		const AC = window.AudioContext || window.webkitAudioContext;
+		if (!AC) return;
+		const ctx = new AC(), master = ctx.createGain();
+		master.connect(ctx.destination);
+		master.gain.setValueAtTime(0, ctx.currentTime);
+		master.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 6);
+		const drone = ctx.createGain();
+		drone.gain.value = 0.09;
+		drone.connect(master);
+		for (const f of [41.2, 41.9, 82.1]) {
+			const o = ctx.createOscillator();
+			o.type = f > 80 ? "triangle" : "sine";
+			o.frequency.value = f;
+			o.connect(drone);
+			o.start();
+		}
+		const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = buf.getChannelData(0);
+		for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+		const hiss = ctx.createBufferSource(), band = ctx.createBiquadFilter(), hg = ctx.createGain();
+		hiss.buffer = buf; hiss.loop = true;
+		band.type = "bandpass"; band.frequency.value = 1800; band.Q.value = 0.6;
+		hg.gain.value = 0.025;
+		hiss.connect(band).connect(hg).connect(master);
+		hiss.start();
+		audio = { ctx, master, drone, hg };
+	}
+	function swell() {
+		if (!audio) return;
+		ramp(audio.drone.gain, 0.2, 7);
+	}
+	function crackle() {
+		if (!audio || muted) return;
+		const t = audio.ctx.currentTime;
+		audio.hg.gain.setValueAtTime(0.16, t);
+		audio.hg.gain.exponentialRampToValueAtTime(0.025, t + 0.25);
+	}
+	// Glide a gain from wherever it is now to `to` over `secs`.
+	function ramp(g, to, secs) {
+		const t = audio.ctx.currentTime;
+		g.cancelScheduledValues(t);
+		g.setValueAtTime(g.value, t);
+		g.linearRampToValueAtTime(to, t + secs);
+	}
+	function silence(on) {
+		if (!audio) return;
+		ramp(audio.master.gain, on || muted ? 0 : 0.5, on ? 0.05 : 3);
+	}
+	$("mute").onclick = () => {
+		muted = !muted;
+		$("mute").textContent = muted ? "SOUND OFF" : "SOUND ON";
+		if (audio) ramp(audio.master.gain, muted ? 0 : 0.5, 0.4);
+	};
+
+	function jolt() {
+		if (still) return;
+		body.classList.remove("jolt");
+		void body.offsetWidth;
+		body.classList.add("jolt");
+		crackle();
+	}
+	const follow = () => { log.scrollTop = log.scrollHeight; };
+
+	// One line: the speaker, then the words typed out, each letter arriving as noise first.
+	async function say(t, who, text, fx = {}) {
+		const line = document.createElement("div");
+		line.className = "line" + (fx.them ? " them" : "") + (fx.end ? " lost" : "");
+		const head = document.createElement("div");
+		head.className = "who";
+		head.innerHTML = `<span class="t">${stamp(t)}</span>`;
+		head.append(who);
+		const out = document.createElement("span");
+		out.className = "say";
+		const cur = document.createElement("span");
+		cur.className = "cursor";
+		line.append(head, out);
+		inner.append(line);
+		$("clock").textContent = stamp(t);
+		if (fx.jolt) jolt();
+		if (fx.count) $("count").textContent = fx.count;
+		if (fx.iff) { $("iff").textContent = fx.iff; $("iff").className = "bad"; }
+		if (fx.eclipse) { body.classList.add("eclipse"); swell(); }
+		if (still) { out.textContent = text; follow(); return; }
+		out.append(cur);
+		const speed = fx.them ? 95 : 26;
+		for (let i = 0; i < text.length; i++) {
+			const ch = text[i];
+			if (ch !== " " && Math.random() < (fx.them ? 0.5 : 0.07)) {
+				cur.before(GLYPHS[Math.floor(Math.random() * GLYPHS.length)]);
+				await wait(speed);
+				cur.previousSibling.remove();
+			}
+			cur.before(ch);
+			follow();
+			await wait(ch === "." || ch === "?" ? speed * 9 : ch === "," ? speed * 4 : speed);
+		}
+		if (fx.cut) await wait(10);
+		cur.remove();
+	}
+
+	async function play() {
+		const pre = document.createElement("p");
+		pre.className = "pre";
+		pre.textContent = PRE;
+		inner.append(pre);
+		await wait(still ? 0 : 2600);
+		let last = 0;
+		for (const [t, who, text, fx] of LOG) {
+			if (fx && fx.end) break;
+			// Real gaps, squeezed: long silences stay long enough to feel.
+			await wait(still ? 0 : Math.min(3200, 500 + (t - last) * 90));
+			last = t;
+			await say(t, who, text, fx || {});
+		}
+		// The cut: the recorder's last frame, torn, then nothing.
+		await wait(still ? 0 : 1400);
+		const flash = $("flash");
+		flash.style.backgroundImage = "url(img/contact_unidentified.jpg)";
+		if (!still) {
+			flash.classList.add("on");
+			crackle();
+			await wait(1500);
+			flash.classList.remove("on");
+		}
+		silence(true);
+		await say(253, "", "SIGNAL LOST", { end: 1 });
+		$("rec").style.visibility = "hidden";
+		await wait(still ? 0 : 5000);
+		// And then it starts again.
+		silence(false);
+		$("rec").style.visibility = "";
+		$("iff").textContent = "GREEN";
+		$("iff").className = "";
+		$("count").textContent = "7";
+		await say(...AFTER);
+		inner.append(Object.assign(document.createElement("span"), { className: "cursor" }));
+		follow();
+		await wait(still ? 0 : 6000);
+		$("home").classList.add("on");
+	}
+
+	$("play").onclick = () => {
+		$("start").remove();
+		try { startSound(); } catch (e) { /* no sound, the recording still plays */ }
+		play();
+	};
+})();
+</script>
+</body>
+</html>
