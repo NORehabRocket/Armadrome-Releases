@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Armadrome: 200,000-ship space battles</title>
-<meta name="description" content="Armadrome is a low-poly space RTS that runs the whole battle on your graphics card: up to 200,000 ships in one fight. Pre-alpha out now for Windows.">
+<meta name="description" content="Armadrome is a low-poly space RTS that runs the whole battle on your graphics card, with up to 200,000 ships in one fight. Coming to Steam Early Access for Windows.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Armadrome: 200,000-ship space battles">
-<meta property="og:description" content="A space RTS where both fleets run on your graphics card. Three factions, a Command Station main gun, and wars that last an hour. Pre-alpha out now for Windows.">
+<meta property="og:description" content="A space RTS where both fleets run on your graphics card. Three factions, a Command Station main gun, and wars that last an hour. Coming to Steam Early Access for Windows.">
 <meta property="og:image" content="https://norehabrocket.github.io/Armadrome-Releases/img/og.jpg">
 <meta property="og:url" content="https://norehabrocket.github.io/Armadrome-Releases/">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
 		<a href="#trailer">Trailer</a>
 		<a href="#factions">Factions</a>
 		<a href="#screens">Screenshots</a>
-		<a href="#download">Download</a>
+		<a href="#steam">Steam</a>
 		<a class="needs-discord" data-link="discord" href="#">Discord</a>
 		<a href="presskit.html">Press</a>
 	</nav>
@@ -34,10 +34,11 @@
 		<p class="tagline">Build the armada</p>
 		<p class="pitch">A space RTS where both fleets run on your graphics card. Up to 200,000 ships in one battle, every one of them flying and choosing its own targets.</p>
 		<div class="actions">
-			<a class="button primary" href="#download">Download for Windows</a>
+			<a class="button primary needs-steam" data-link="steam" href="#" hidden>Wishlist on Steam</a>
+			<a class="button primary needs-discord" data-link="discord" href="#">Join the Discord</a>
 			<a class="button" href="#trailer">Watch the trailer</a>
 		</div>
-		<p class="small">Pre-Alpha 0.7 (Build 752) · Windows 10 and 11 · free during the pre-alpha<span class="needs-downloads" hidden> · <span data-downloads></span> downloads</span></p>
+		<p class="small">Coming to Steam Early Access · Windows 10 and 11</p>
 	</div>
 </header>
 
@@ -110,43 +111,36 @@
 	</div>
 </section>
 
-<section id="download" class="band">
+<section id="steam" class="band">
 	<div class="wrap download">
 		<div>
-			<h2>Play the pre-alpha</h2>
-			<p>Armadrome comes through a small launcher that installs the game, keeps it updated, and only downloads what changed between builds.</p>
-			<ol>
-				<li>Download <strong>ArmadromeLauncher.exe</strong> and open it.</li>
-				<li>Windows will say "Windows protected your PC" the first time, because the launcher isn't code-signed yet. Press <strong>More info</strong>, then <strong>Run anyway</strong>. It only asks once.</li>
-				<li>Press <strong>INSTALL</strong>. No admin rights needed. From then on, start Armadrome from the desktop shortcut and new builds arrive on their own.</li>
-			</ol>
-			<a class="button primary big" data-link="download" href="#">Download for Windows</a>
-			<p class="downloads needs-downloads" hidden>Downloaded <strong data-downloads></strong> times so far</p>
-			<p class="small">About 220 MB for the first install, a few MB for most updates after that.</p>
+			<h2>Coming to Steam Early Access</h2>
+			<p>The free pre-alpha has ended. Armadrome is going to Steam in Early Access, and new builds will come out there once it starts.</p>
+			<p>The store page goes up first. When it does, a Wishlist button shows up right here and we'll post the link on the <a data-link="discord" href="#">Discord</a> the same day.</p>
+			<p>If you played the pre-alpha, thank you. Your copy keeps working, it just won't get new builds.</p>
+			<a class="button primary big needs-steam" data-link="steam" href="#" hidden>Wishlist on Steam</a>
 		</div>
 		<div class="req">
 			<h3>What you need</h3>
-			<p>Windows 10 or 11, 64-bit<br>A graphics card with Vulkan 1.3<br>8 GB of memory<br>300 MB of disk space</p>
-			<p class="small">Tested on an RTX 3060, which holds 60+ fps with 300,000 ships at 1440p. Smaller cards run it with smaller battles. Tell us how yours does.</p>
+			<p>Windows 10 or 11, 64-bit<br>A graphics card with Vulkan support<br>8 GB of memory<br>1 GB of disk space</p>
+			<p class="small">Tested on an RTX 3060, which holds 60+ fps with 300,000 ships at 1440p. Smaller cards run it with smaller battles. If you played the pre-alpha on something else, tell us on the Discord how it ran.</p>
 		</div>
 	</div>
 </section>
 
 <section class="wrap faq">
 	<h2 class="center">Questions</h2>
-	<details><summary>Is it free?</summary><p>Yes, the pre-alpha is free. It's an early build expect rough edges and things that change from one build to the next.</p></details>
-	<details><summary>Why does Windows warn me about the launcher?</summary><p>Windows SmartScreen warns about programs that aren't signed with a paid certificate. Press More info, then Run anyway. The installed launcher and the game itself don't carry the warning. Every update the launcher downloads is checked against a signature only the developer can make, so nobody else can slip a build in.</p></details>
-	<details><summary>How do updates work?</summary><p>Each time you open the launcher it checks for a new build, downloads only the parts of the game that changed, checks every byte, and shows what's new before you press PLAY. If a download is interrupted it carries on where it stopped.</p></details>
-	<details><summary>Where are my saves?</summary><p>In <code>%APPDATA%\Armadrome</code>. They carry over between builds, and uninstalling leaves them alone.</p></details>
-	<details><summary>How do I uninstall it?</summary><p>Open the launcher, go to Settings and press Uninstall, or remove Armadrome from Windows' Apps and features.</p></details>
-	<details><summary>Is it coming to Steam?</summary><p>That's the plan. Until then, the launcher is how builds get to players.</p></details>
+	<details><summary>What happened to the free pre-alpha?</summary><p>It came through our own launcher while we got the game ready for Steam, and that launcher doesn't get new builds any more. If you installed it, open it as usual. It will say "Couldn't check for updates", and PLAY still starts the game.</p></details>
+	<details><summary>Where are my saves?</summary><p>In <code>%APPDATA%\Armadrome</code>. Uninstalling leaves them alone.</p></details>
+	<details><summary>How do I uninstall the pre-alpha?</summary><p>Open the launcher, go to Settings and press Uninstall, or uninstall Armadrome from Installed apps in Windows Settings (Apps and features on Windows 10). If an Armadrome folder is left in <code>%LOCALAPPDATA%\Programs</code> afterwards, or your first install never finished, delete that folder and the Armadrome shortcuts on your desktop and in the Start menu. Your saves aren't in it.</p></details>
+	<details><summary>When is it coming to Steam?</summary><p>Valve reviews the store page and the build first, and a new store page has to be up for at least two weeks before the game can come out. So the store page goes up first and Early Access follows. We'll post the date on the Discord as soon as we have one.</p></details>
 	<details><summary>I found a bug.</summary><p class="needs-discord-text">Tell us on the <a data-link="discord" href="#">Discord</a>, with a screenshot if you can. Every report gets read.</p></details>
 </section>
 
 <section class="band community needs-discord">
 	<div class="wrap center">
-		<h2>Come and break it</h2>
-		<p>New builds are announced on the Discord first, and that's where bugs get reported and fixed.</p>
+		<h2>Follow along</h2>
+		<p>The Steam page, the Early Access date and every new build get announced on the Discord first, and that's where bugs get reported and fixed.</p>
 		<a class="button primary" data-link="discord" href="#">Join the Discord</a>
 	</div>
 </section>
@@ -154,8 +148,8 @@
 </main>
 
 <footer class="wrap">
-	<p><a href="presskit.html">Press kit</a> · <a class="needs-youtube" data-link="youtube" href="#">YouTube</a> · <a class="needs-discord" data-link="discord" href="#">Discord</a></p>
-	<p class="small">Armadrome · Pre-Alpha 0.7 (Build 752)</p>
+	<p><a href="presskit.html">Press kit</a><span class="needs-youtube"> · <a data-link="youtube" href="#">YouTube</a></span><span class="needs-discord"> · <a data-link="discord" href="#">Discord</a></span></p>
+	<p class="small">Armadrome · Coming to Steam Early Access</p>
 </footer>
 
 <dialog id="viewer"><img alt=""><button aria-label="Close">×</button></dialog>
