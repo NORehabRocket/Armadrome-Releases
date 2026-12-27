@@ -4,16 +4,12 @@ Armadrome is a low-poly real-time space strategy game where the whole battle run
 
 **Website:** https://norehabrocket.github.io/Armadrome-Releases/ · **Discord:** https://discord.gg/w2auDh23AG
 
-## Download
+## The free pre-alpha has ended
 
-Get the launcher: [ArmadromeLauncher.exe](https://github.com/NORehabRocket/Armadrome-Releases/releases/latest/download/ArmadromeLauncher.exe) (Windows 10 or 11, 64-bit).
+Armadrome is moving to Steam Early Access, so this repository doesn't hand out builds any more and the launcher downloads are gone.
 
-Run it, pick where to install, and press Install. The launcher downloads the game and, every time you open it, fetches only the parts of a new build that changed. Press Play to start.
+If you installed the pre-alpha, your copy keeps working. Open the launcher as usual. It will say "Couldn't check for updates", and PLAY still starts the game. Your saves are in `%APPDATA%\Armadrome`, and uninstalling leaves them alone.
 
-The launcher isn't code-signed yet, so the first time you run it Windows may say "Windows protected your PC". Click **More info**, then **Run anyway**.
+To uninstall, open the launcher, go to Settings and press Uninstall, or uninstall Armadrome from Installed apps in Windows Settings (Apps and features on Windows 10). If an Armadrome folder is left in `%LOCALAPPDATA%\Programs` afterwards, or your first install never finished, delete that folder and the Armadrome shortcuts on your desktop and in the Start menu. Your saves aren't in it.
 
-## What's in this repository
-
-This repository only holds the releases the launcher downloads: the game cut into pieces, a signed list of those pieces, and the launcher itself. Every update is signed, and the launcher refuses anything that isn't. The game's source code is not here.
-
-Armadrome is in pre-alpha. Expect rough edges, and please report anything that breaks on the [Discord](https://discord.gg/w2auDh23AG).
+The Steam page goes up soon. The link will be on the website and the Discord as soon as it's live.
